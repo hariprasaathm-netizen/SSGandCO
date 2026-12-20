@@ -1,0 +1,4 @@
+name = "ssgandco"
+main = "cloudflare/rope-analyze.mjs"
+compatibility_date = "2026-12-20"
+workers_dev = true

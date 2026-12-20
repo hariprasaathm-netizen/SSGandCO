@@ -14,3 +14,16 @@ Quick edits:
 
 Want me to commit these files for you?
 - Tell me which branch to push to (main/docs or create gh-pages) and I can push the files.
+
+## AI Rope Finder on GitHub Pages
+
+GitHub Pages is static and cannot run the image-analysis endpoint or safely hold a Google API key. The scanner calls the Cloudflare Worker in `cloudflare/rope-analyze.mjs`; the secret must be set on that Worker, not in GitHub or the page source.
+
+From the repository root, deploy the Worker with Wrangler:
+
+1. Run `npx wrangler login`.
+2. Run `npx wrangler deploy` to create the Worker.
+3. Run `npx wrangler secret put gemini_api_key_ropes` and enter the key only when Wrangler prompts for it. Wrangler deploys the new secret immediately.
+4. Commit and push the updated `docs/index.html` to GitHub Pages. It is configured to call `https://ssgandco.hariprasaath-m.workers.dev`.
+
+The Worker allows requests from `ropesandtwists.in`, `www.ropesandtwists.in`, and the repository's GitHub Pages origin. Keep the API key as a Cloudflare Worker secret; do not commit it.

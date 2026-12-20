@@ -32,7 +32,7 @@ The Worker uses `gemini-3.5-flash-lite` for image analysis. If `GEMINI_MODEL` is
 
 The analysis prompt asks for clearer or single-rope photos when needed, distinguishes finished products from loose ropes, and avoids treating visual material estimates or label text as verified specifications. It returns matching English and Tamil guidance.
 
-The separate Carpet & Mat Visual Check sends `analysisType: "carpet"` to the same Worker. It describes visible condition and general care suggestions, and provides rough photo-based estimates of visible dust/soiling coverage and surface color proportions. These percentages are not measurements; lighting, shadows, patterns, wear, and image quality affect them. It cannot establish exact age or lifespan, diagnose contamination, or confirm mold, bacteria, allergens, or infection.
+The separate Carpet & Mat Visual Check sends `analysisType: "carpet"` to the same Worker. It describes visible condition and general care suggestions, and provides rough photo-based estimates of visible dust/soiling coverage and surface color proportions, rounded to the nearest 5%. These percentages are not measurements; lighting, shadows, patterns, wear, and image quality affect them. It cannot establish exact age or lifespan, diagnose contamination, or confirm mold, bacteria, allergens, or infection.
 
 The Rope Finder and Carpet & Mat interface, analysis text, and audio follow the site's English/Tamil language switch. Only the selected language is shown at a time; users can switch languages without running the image analysis again.
 

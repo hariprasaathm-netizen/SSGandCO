@@ -60,12 +60,14 @@ test('normalizes carpet dust and color estimates to safe percentages', async () 
 
   try {
     const normalized = await analyze();
-    assert.equal(normalized.english.visibleSoilingPercent, 22);
+    assert.equal(normalized.english.visibleSoilingPercent, 20);
+    assert.equal(normalized.english.visibleSoilingPercent % 5, 0);
     assert.deepEqual(normalized.english.colorBreakdown, [
       { color: 'Brown', percent: 25 },
       { color: 'Tan', percent: 75 }
     ]);
     assert.equal(normalized.english.colorBreakdown.reduce((sum, item) => sum + item.percent, 0), 100);
+    assert.ok(normalized.english.colorBreakdown.every(item => item.percent % 5 === 0));
     assert.equal(normalized.tamil.estimateConfidence, 'medium');
 
     carpetResult.english.visibleSoilingPercent = 140;

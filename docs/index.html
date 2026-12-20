@@ -694,7 +694,7 @@
               </div>
             </div>
             <div id="carpetAiResult" class="rope-ai-result" aria-live="polite"></div>
-            <p class="rope-ai-disclaimer" data-en="Visual guidance only. It cannot establish age or lifespan, diagnose contamination, or confirm mold, bacteria, allergens, or infection. Dust/soiling and color percentages are rough photo-based estimates, not measurements; lighting, shadows, patterns, and wear can affect them. Seek an in-person professional assessment if you suspect a persistent hygiene issue." data-ta="காட்சித் தகவலுக்கு மட்டுமே. வயது அல்லது ஆயுளைத் தீர்மானிக்கவோ, மாசு அல்லது பூஞ்சை, பாக்டீரியா, ஒவ்வாமைத் தூண்டிகள், தொற்றைக் கண்டறியவோ முடியாது. தூசி / அழுக்கு மற்றும் நிற சதவீதங்கள் படத்தை அடிப்படையாகக் கொண்ட தோராயமான மதிப்பீடுகள் மட்டுமே; அவை அளவீடுகள் அல்ல. வெளிச்சம், நிழல், வடிவம், தேய்மானம் ஆகியவை மதிப்பீட்டை மாற்றலாம். சுகாதாரப் பிரச்சினை தொடர்வதாகச் சந்தேகித்தால் நேரில் நிபுணரிடம் பரிசோதிக்கவும்.">Visual guidance only. It cannot establish age or lifespan, diagnose contamination, or confirm mold, bacteria, allergens, or infection. Dust/soiling and color percentages are rough photo-based estimates, not measurements; lighting, shadows, patterns, and wear can affect them. Seek an in-person professional assessment if you suspect a persistent hygiene issue.</p>
+            <p class="rope-ai-disclaimer" data-en="Visual guidance only. It cannot establish age or lifespan, diagnose contamination, or confirm mold, bacteria, allergens, or infection. Dust/soiling and color percentages are rough photo-based estimates rounded to the nearest 5%, not measurements; lighting, shadows, patterns, and wear can affect them. Seek an in-person professional assessment if you suspect a persistent hygiene issue." data-ta="காட்சித் தகவலுக்கு மட்டுமே. வயது அல்லது ஆயுளைத் தீர்மானிக்கவோ, மாசு அல்லது பூஞ்சை, பாக்டீரியா, ஒவ்வாமைத் தூண்டிகள், தொற்றைக் கண்டறியவோ முடியாது. தூசி / அழுக்கு மற்றும் நிற சதவீதங்கள் படத்தை அடிப்படையாகக் கொண்ட தோராயமான மதிப்பீடுகள்; அருகிலுள்ள 5%-க்கு வட்டமிடப்படும், அளவீடுகள் அல்ல. வெளிச்சம், நிழல், வடிவம், தேய்மானம் ஆகியவை மதிப்பீட்டை மாற்றலாம். சுகாதாரப் பிரச்சினை தொடர்வதாகச் சந்தேகித்தால் நேரில் நிபுணரிடம் பரிசோதிக்கவும்.">Visual guidance only. It cannot establish age or lifespan, diagnose contamination, or confirm mold, bacteria, allergens, or infection. Dust/soiling and color percentages are rough photo-based estimates rounded to the nearest 5%, not measurements; lighting, shadows, patterns, and wear can affect them. Seek an in-person professional assessment if you suspect a persistent hygiene issue.</p>
           </div>
         </section>
       </div>
@@ -2465,8 +2465,8 @@
       }
 
       const note = isTamil
-        ? 'இவை படத்தின் தோற்றத்தை மட்டுமே வைத்து கணிக்கப்பட்ட தோராயமான சதவீதங்கள்; உண்மையான தூசி அளவீடு அல்ல.'
-        : 'These are rough estimates from the photo, not a measurement of actual dust.';
+        ? 'இவை படத்தை வைத்து கணிக்கப்பட்ட தோராயமான சதவீதங்கள்; அருகிலுள்ள 5%-க்கு வட்டமிடப்படும், உண்மையான தூசி அளவீடு அல்ல.'
+        : 'These are rough photo-based estimates rounded to the nearest 5%, not a measurement of actual dust.';
       appendText(panel, 'p', note).className = 'carpet-ai-estimate-note';
       card.append(panel);
       return {

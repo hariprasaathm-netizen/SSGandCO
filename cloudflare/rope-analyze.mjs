@@ -28,30 +28,40 @@ const asList = (value, fallback) => {
   return items.length ? items : fallback;
 };
 
-const asPercent = value => (
+const readPercent = value => (
   typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100
-    ? Math.round(value)
+    ? value
     : null
 );
+
+const asPercent = value => {
+  const percent = readPercent(value);
+  return percent === null ? null : Math.round(percent / 5) * 5;
+};
 
 const asColorBreakdown = value => {
   if (!Array.isArray(value)) return [];
   const colors = value.slice(0, 4).flatMap(item => {
     const color = asText(item?.color, '', 80);
-    const percent = asPercent(item?.percent);
+    const percent = readPercent(item?.percent);
     return color && percent !== null ? [{ color, percent }] : [];
   });
   const total = colors.reduce((sum, item) => sum + item.percent, 0);
   if (!colors.length || total < 85 || total > 115) return [];
 
-  let assigned = 0;
-  return colors.map((item, index) => {
-    const percent = index === colors.length - 1
-      ? 100 - assigned
-      : Math.round(item.percent / total * 100);
-    assigned += percent;
-    return { color: item.color, percent };
-  });
+  const exactUnits = colors.map(item => item.percent / total * 20);
+  const units = exactUnits.map(Math.floor);
+  const remainingUnits = 20 - units.reduce((sum, item) => sum + item, 0);
+  const remainderOrder = exactUnits
+    .map((share, index) => ({ index, fraction: share - units[index] }))
+    .sort((left, right) => right.fraction - left.fraction);
+  for (let index = 0; index < remainingUnits; index += 1) {
+    units[remainderOrder[index].index] += 1;
+  }
+
+  return colors.flatMap((item, index) => (
+    units[index] ? [{ color: item.color, percent: units[index] * 5 }] : []
+  ));
 };
 
 const asConfidence = value => (
@@ -212,8 +222,9 @@ Return concise, clear, equivalent information in both natural English and Tamil.
 Return concise, clear, equivalent information in natural English and Tamil. Treat the image as visual evidence only:
 - Identify whether the item appears to be a carpet, rug, or mat, and describe its likely material only as a visual estimate. If the photo is blurry, dark, distant, or shows several items, say that assessment is uncertain and ask for one clear, well-lit close-up of a single item.
 - Describe only visible condition cues such as fraying, worn or flattened areas, stains, discoloration, holes, or damaged backing. Do not claim hidden damage or infer a cause for marks.
-- Estimate visible surface soiling coverage as a whole-number percentage from 0 to 100, or null if the image is not clear enough. This is only an approximate share of the visible surface that appears soiled; it is not measured dust quantity or concentration. Do not mistake normal color, shadow, fading, wear, or pattern for dust. Explain uncertainty in the note when needed.
-- Estimate the proportions of up to four dominant colors on the visible carpet or mat surface only, excluding the floor and background. Color percentages should total 100, and color names should be natural in each language. These are photo-dependent visual estimates, not measured color values. Return an empty list if the item or its colors cannot be assessed reliably.
+- Estimate visible surface soiling coverage by mentally dividing the visible mat surface into a rough 10-by-10 grid and counting cells that visibly appear soiled. Return the nearest 5% from 0 to 100, or null if the image is not clear enough. This is only an approximate share of the visible surface; it is not measured dust quantity or concentration. Do not mistake normal color, shadow, fading, wear, or pattern for dust. Explain uncertainty in the note when needed.
+- Estimate the proportions of up to four dominant colors by comparing their visible area across the same rough grid, excluding the floor and background. Round each share to the nearest 5%, make the shares total 100, and use natural color names in each language. These are photo-dependent visual estimates, not measured color values. Return an empty list if the item or its colors cannot be assessed reliably.
+- Derive estimates from the current image's visible surface; do not reuse fixed or default percentages across images.
 - Use identical numeric estimates in both language results. If the photo is blurry, dark, distant, partially covered, unrelated, or otherwise unreliable, set visibleSoilingPercent to null and colorBreakdown to an empty list in both results; set estimateConfidence to low.
 - Set estimateConfidence to low, medium, or high based on image clarity and the reliability of both visual estimates. For uncertain images, use low confidence and do not invent percentages.
 - Suggest cautious, general care steps appropriate to the visible item and remind the user to follow its care label. Do not recommend mixing or applying chemicals.

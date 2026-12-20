@@ -34,6 +34,8 @@ The analysis prompt asks for clearer or single-rope photos when needed, distingu
 
 The separate Carpet & Mat Visual Check sends `analysisType: "carpet"` to the same Worker. It describes only visible condition and general care suggestions; it cannot establish exact age or lifespan, diagnose contamination, or confirm mold, bacteria, allergens, or infection.
 
+The Rope Finder and Carpet & Mat interface labels follow the site's English/Tamil language switch. Analysis results remain available in both English and Tamil.
+
 Images larger than 4 MB are resized and JPEG-compressed in the browser before they are sent to the Worker. Smaller supported images are sent unchanged.
 
 Rope Finder feedback (vote, optional comment, and identified rope labels) is stored only in each visitor's browser, not sent to the site or Worker. Uploaded images are not stored with feedback. Visitors can download the browser's saved feedback as JSON to share for review.

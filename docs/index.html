@@ -264,6 +264,14 @@
       background: #f1edff;
       font-size: 2rem;
     }
+    .carpet-ai-promo-image {
+      display: block;
+      flex: 0 0 64px;
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      object-fit: cover;
+    }
     .rope-ai-promo-copy { flex: 1; min-width: 0; }
     .rope-ai-promo-badge {
       color: #6042c4;
@@ -632,13 +640,13 @@
   <section class="rope-ai-promo" aria-labelledby="carpetAiPromoTitle">
     <div class="container">
       <div class="rope-ai-promo-card">
-        <span class="rope-ai-promo-icon" aria-hidden="true">🧺</span>
+        <img class="carpet-ai-promo-image" src="Images/HouseHold/CoirDesignMat.jpeg" alt="Coir doormat">
         <div class="rope-ai-promo-copy">
           <span class="rope-ai-promo-badge">✨ NEW VISUAL CHECK · புதிய காட்சி ஆய்வு</span>
           <h3 id="carpetAiPromoTitle" data-en="Check a carpet or mat" data-ta="கம்பளம் அல்லது விரிப்பைச் சரிபார்க்கவும்">Check a carpet or mat</h3>
           <p data-en="See visible wear and get care tips. A photo cannot tell exact age or confirm mold, germs, or infection." data-ta="தேய்மான அறிகுறிகளையும் பராமரிப்பு வழிகளையும் அறியுங்கள். படத்தின் மூலம் சரியான வயதையோ பூஞ்சை, கிருமி அல்லது தொற்றையோ உறுதிப்படுத்த முடியாது.">See visible wear and get care tips. A photo cannot tell exact age or confirm mold, germs, or infection.</p>
         </div>
-        <button id="carpetAiLaunch" class="rope-ai-launch" type="button" aria-controls="carpetAiPopup" aria-expanded="false" onclick="openCarpetAiPopup()" data-en="🧺 Check my carpet or mat" data-ta="🧺 கம்பளம் / விரிப்பைச் சரிபார்க்க">🧺 Check my carpet or mat</button>
+        <button id="carpetAiLaunch" class="rope-ai-launch" type="button" aria-controls="carpetAiPopup" aria-expanded="false" onclick="openCarpetAiPopup()" data-en="Check my carpet or mat" data-ta="கம்பளம் / விரிப்பைச் சரிபார்க்க">Check my carpet or mat</button>
       </div>
       <div id="carpetAiPopup" class="rope-ai-panel" aria-hidden="true">
         <section class="rope-ai-dialog" role="dialog" aria-labelledby="carpetAiTitle">

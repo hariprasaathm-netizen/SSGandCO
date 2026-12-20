@@ -459,6 +459,25 @@
       background: #fbfdff;
     }
     .rope-ai-result-card[hidden] { display: none; }
+    .carpet-ai-estimates {
+      margin: 14px 0;
+      padding: 14px;
+      border: 1px solid #dbe3f0;
+      border-radius: 10px;
+      background: #f8faff;
+    }
+    .carpet-ai-estimates h5 { margin: 0 0 12px; color: #3d388b; font-size: 1rem; }
+    .carpet-ai-estimate-row { margin-top: 12px; }
+    .carpet-ai-estimate-label { display: flex; justify-content: space-between; gap: 12px; }
+    .carpet-ai-estimate-note { margin: 10px 0 0; color: #52627a; font-size: .85rem; line-height: 1.45; }
+    .carpet-ai-meter {
+      height: 10px;
+      margin-top: 6px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e2e8f0;
+    }
+    .carpet-ai-meter-fill { display: block; height: 100%; border-radius: inherit; background: #6b4eff; }
     .rope-ai-result-card h4 { margin: 0 0 10px; color: #20365a; }
     .rope-ai-result-card p { margin: 8px 0; line-height: 1.55; }
     .rope-ai-result-card ul { margin: 6px 0; padding-left: 22px; }
@@ -643,7 +662,7 @@
         <div class="rope-ai-promo-copy">
           <span class="rope-ai-promo-badge" data-en="✨ NEW VISUAL CHECK" data-ta="✨ புதிய காட்சி ஆய்வு">✨ NEW VISUAL CHECK</span>
           <h3 id="carpetAiPromoTitle" data-en="Check a carpet or mat" data-ta="கம்பளம் அல்லது விரிப்பைச் சரிபார்க்கவும்">Check a carpet or mat</h3>
-          <p data-en="See visible wear and get care tips. A photo cannot tell exact age or confirm mold, germs, or infection." data-ta="தேய்மான அறிகுறிகளையும் பராமரிப்பு வழிகளையும் அறியுங்கள். படத்தின் மூலம் சரியான வயதையோ பூஞ்சை, கிருமி அல்லது தொற்றையோ உறுதிப்படுத்த முடியாது.">See visible wear and get care tips. A photo cannot tell exact age or confirm mold, germs, or infection.</p>
+          <p data-en="See visible wear, get care tips, and view rough visible-soiling and color estimates. A photo cannot tell exact age or confirm mold, germs, or infection." data-ta="தேய்மான அறிகுறிகள், பராமரிப்பு வழிகள் மற்றும் தூசி / அழுக்கு, நிறங்களின் தோராயமான மதிப்பீடுகளைப் பாருங்கள். படத்தின் மூலம் சரியான வயதையோ பூஞ்சை, கிருமி அல்லது தொற்றையோ உறுதிப்படுத்த முடியாது.">See visible wear, get care tips, and view rough visible-soiling and color estimates. A photo cannot tell exact age or confirm mold, germs, or infection.</p>
         </div>
         <button id="carpetAiLaunch" class="rope-ai-launch" type="button" aria-controls="carpetAiPopup" aria-expanded="false" onclick="openCarpetAiPopup()" data-en="Check my carpet or mat" data-ta="கம்பளம் / விரிப்பைச் சரிபார்க்க">Check my carpet or mat</button>
       </div>
@@ -675,7 +694,7 @@
               </div>
             </div>
             <div id="carpetAiResult" class="rope-ai-result" aria-live="polite"></div>
-            <p class="rope-ai-disclaimer" data-en="Visual guidance only. It cannot establish age or lifespan, diagnose contamination, or confirm mold, bacteria, allergens, or infection. Seek an in-person professional assessment if you suspect a persistent hygiene issue." data-ta="காட்சித் தகவலுக்கு மட்டுமே. வயது அல்லது ஆயுளைத் தீர்மானிக்கவோ, மாசு அல்லது பூஞ்சை, பாக்டீரியா, ஒவ்வாமைத் தூண்டிகள், தொற்றைக் கண்டறியவோ முடியாது. சுகாதாரப் பிரச்சினை தொடர்வதாகச் சந்தேகித்தால் நேரில் நிபுணரிடம் பரிசோதிக்கவும்.">Visual guidance only. It cannot establish age or lifespan, diagnose contamination, or confirm mold, bacteria, allergens, or infection. Seek an in-person professional assessment if you suspect a persistent hygiene issue.</p>
+            <p class="rope-ai-disclaimer" data-en="Visual guidance only. It cannot establish age or lifespan, diagnose contamination, or confirm mold, bacteria, allergens, or infection. Dust/soiling and color percentages are rough photo-based estimates, not measurements; lighting, shadows, patterns, and wear can affect them. Seek an in-person professional assessment if you suspect a persistent hygiene issue." data-ta="காட்சித் தகவலுக்கு மட்டுமே. வயது அல்லது ஆயுளைத் தீர்மானிக்கவோ, மாசு அல்லது பூஞ்சை, பாக்டீரியா, ஒவ்வாமைத் தூண்டிகள், தொற்றைக் கண்டறியவோ முடியாது. தூசி / அழுக்கு மற்றும் நிற சதவீதங்கள் படத்தை அடிப்படையாகக் கொண்ட தோராயமான மதிப்பீடுகள் மட்டுமே; அவை அளவீடுகள் அல்ல. வெளிச்சம், நிழல், வடிவம், தேய்மானம் ஆகியவை மதிப்பீட்டை மாற்றலாம். சுகாதாரப் பிரச்சினை தொடர்வதாகச் சந்தேகித்தால் நேரில் நிபுணரிடம் பரிசோதிக்கவும்.">Visual guidance only. It cannot establish age or lifespan, diagnose contamination, or confirm mold, bacteria, allergens, or infection. Dust/soiling and color percentages are rough photo-based estimates, not measurements; lighting, shadows, patterns, and wear can affect them. Seek an in-person professional assessment if you suspect a persistent hygiene issue.</p>
           </div>
         </section>
       </div>
@@ -2361,6 +2380,102 @@
       ropeAiResult.append(feedback);
     }
 
+    function appendCarpetPercentageMeter(parent, percentage, label) {
+      const meter = document.createElement('div');
+      meter.className = 'carpet-ai-meter';
+      meter.setAttribute('role', 'meter');
+      meter.setAttribute('aria-valuemin', '0');
+      meter.setAttribute('aria-valuemax', '100');
+      meter.setAttribute('aria-valuenow', String(percentage));
+      meter.setAttribute('aria-label', label);
+      const fill = document.createElement('span');
+      fill.className = 'carpet-ai-meter-fill';
+      fill.style.width = `${percentage}%`;
+      meter.append(fill);
+      parent.append(meter);
+    }
+
+    function appendCarpetVisualEstimates(card, data, lang) {
+      const isTamil = lang === 'ta';
+      const panel = document.createElement('section');
+      panel.className = 'carpet-ai-estimates';
+      appendText(panel, 'h5', isTamil ? 'பட அடிப்படையிலான மதிப்பீடுகள்' : 'Photo-based estimates');
+
+      const soilingPercent = Number.isFinite(data.visibleSoilingPercent)
+        && data.visibleSoilingPercent >= 0
+        && data.visibleSoilingPercent <= 100
+        ? Math.round(data.visibleSoilingPercent)
+        : null;
+      const soilingText = soilingPercent === null
+        ? (isTamil ? 'மதிப்பிட முடியவில்லை' : 'Unable to estimate')
+        : `${soilingPercent}%`;
+      const soilingRow = document.createElement('div');
+      soilingRow.className = 'carpet-ai-estimate-row';
+      const soilingLabel = isTamil ? 'கண்ணுக்குத் தெரியும் தூசி / அழுக்கு பரப்பு' : 'Visible dust / soiling coverage';
+      const soilingLabelRow = document.createElement('div');
+      soilingLabelRow.className = 'carpet-ai-estimate-label';
+      appendText(soilingLabelRow, 'span', soilingLabel);
+      appendText(soilingLabelRow, 'strong', soilingText);
+      soilingRow.append(soilingLabelRow);
+      if (soilingPercent !== null) appendCarpetPercentageMeter(soilingRow, soilingPercent, `${soilingLabel}: ${soilingText}`);
+      panel.append(soilingRow);
+
+      const confidenceValues = {
+        low: isTamil ? 'குறைவு' : 'Low',
+        medium: isTamil ? 'நடுத்தரம்' : 'Medium',
+        high: isTamil ? 'அதிகம்' : 'High'
+      };
+      const confidence = confidenceValues[data.estimateConfidence] || confidenceValues.low;
+      const confidenceRow = document.createElement('p');
+      confidenceRow.className = 'carpet-ai-estimate-note';
+      confidenceRow.textContent = isTamil
+        ? `பட மதிப்பீட்டு நம்பிக்கை: ${confidence}`
+        : `Visual estimate confidence: ${confidence}`;
+      panel.append(confidenceRow);
+
+      const colorLabel = isTamil ? 'மேற்பரப்பின் முக்கிய நிறங்கள்' : 'Main visible surface colors';
+      const colorHeading = appendText(panel, 'strong', colorLabel);
+      colorHeading.className = 'carpet-ai-estimate-row';
+      const colors = Array.isArray(data.colorBreakdown)
+        ? data.colorBreakdown.filter(item => (
+          typeof item?.color === 'string'
+          && Number.isFinite(item.percent)
+          && item.percent >= 0
+          && item.percent <= 100
+        )).slice(0, 4)
+        : [];
+      const colorText = colors.length
+        ? colors.map(item => `${item.color} ${Math.round(item.percent)}%`).join(', ')
+        : (isTamil ? 'நிறங்களை மதிப்பிட போதுமான தெளிவு இல்லை' : 'Not enough detail to estimate colors');
+      if (colors.length) {
+        colors.forEach(item => {
+          const colorPercent = Math.round(item.percent);
+          const row = document.createElement('div');
+          row.className = 'carpet-ai-estimate-row';
+          const labelRow = document.createElement('div');
+          labelRow.className = 'carpet-ai-estimate-label';
+          appendText(labelRow, 'span', item.color);
+          appendText(labelRow, 'strong', `${colorPercent}%`);
+          row.append(labelRow);
+          appendCarpetPercentageMeter(row, colorPercent, `${item.color}: ${colorPercent}%`);
+          panel.append(row);
+        });
+      } else {
+        appendText(panel, 'p', colorText).className = 'carpet-ai-estimate-note';
+      }
+
+      const note = isTamil
+        ? 'இவை படத்தின் தோற்றத்தை மட்டுமே வைத்து கணிக்கப்பட்ட தோராயமான சதவீதங்கள்; உண்மையான தூசி அளவீடு அல்ல.'
+        : 'These are rough estimates from the photo, not a measurement of actual dust.';
+      appendText(panel, 'p', note).className = 'carpet-ai-estimate-note';
+      card.append(panel);
+      return {
+        soilingText,
+        colorText,
+        confidence
+      };
+    }
+
     function renderCarpetAiResult(result) {
       carpetAiResult.replaceChildren();
       appendLocalizedText(carpetAiResult, 'h3', 'Carpet & mat visual check', 'கம்பளம் / விரிப்பு காட்சி ஆய்வு');
@@ -2386,6 +2501,7 @@
         const signs = document.createElement('ul');
         data.visibleSigns.forEach(sign => appendText(signs, 'li', sign));
         card.append(signs);
+        const estimates = appendCarpetVisualEstimates(card, data, lang);
         appendText(card, 'strong', lang === 'ta' ? 'பராமரிப்பு வழிகள்' : 'Care suggestions');
         const tips = document.createElement('ul');
         data.careSuggestions.forEach(tip => appendText(tips, 'li', tip));
@@ -2397,6 +2513,9 @@
           data.likelyMaterial,
           data.visibleCondition,
           `${lang === 'ta' ? 'கண்ணுக்குத் தெரியும் அறிகுறிகள்' : 'Visible signs'}: ${data.visibleSigns.join('. ')}`,
+          `${lang === 'ta' ? 'கண்ணுக்குத் தெரியும் தூசி அல்லது அழுக்கு பரப்பு' : 'Visible dust or soiling coverage'}: ${estimates.soilingText}`,
+          `${lang === 'ta' ? 'மேற்பரப்பின் முக்கிய நிறங்கள்' : 'Main visible surface colors'}: ${estimates.colorText}`,
+          `${lang === 'ta' ? 'மதிப்பீட்டு நம்பிக்கை' : 'Estimate confidence'}: ${estimates.confidence}`,
           `${lang === 'ta' ? 'பராமரிப்பு வழிகள்' : 'Care suggestions'}: ${data.careSuggestions.join('. ')}`,
           `${lang === 'ta' ? 'அடுத்த படி' : 'Next step'}: ${data.nextStep}`,
           `${lang === 'ta' ? 'சுகாதாரக் குறிப்பு' : 'Health note'}: ${data.hygieneNote}`

@@ -118,12 +118,19 @@ export default {
     const model = configuredModel && configuredModel !== 'gemini-2.5-flash'
       ? configuredModel
       : 'gemini-3.5-flash-lite';
-    const prompt = `You are a careful rope-product identification assistant. Inspect the attached image and return only valid JSON with exactly these keys:
+    const prompt = `You are a careful rope and rope-product identification assistant. Inspect the attached image and return only valid JSON with exactly these keys:
 {
   "english": { "name": "string", "material": "string", "summary": "string", "useCases": ["string"], "care": "string" },
   "tamil": { "name": "string", "material": "string", "summary": "string", "useCases": ["string"], "care": "string" }
 }
-Give concise, useful information in natural English and Tamil. Include up to 5 plausible use cases. Identify material only as a visual estimate; clearly say when the image is insufficient to identify the rope. Do not invent load ratings, specifications, certifications, or safety guarantees. Do not recommend using a rope for climbing, lifting, towing, or any safety-critical task based only on an image.`;
+Return concise, clear, equivalent information in both natural English and Tamil. Treat the image as visual evidence only and follow these rules:
+- If one clear rope is visible, suggest its likely type and material as visual estimates. Include up to 5 suitable everyday, household, craft, or industrial applications. For jute or coir, mention relevant related products where useful.
+- If a rope is blurry, too distant, poorly lit, or too small to assess, say that a reliable identification cannot be made and ask the user to upload a clearer, close-up photo.
+- If two or more ropes are visible, do not guess which one the user means. Ask the user to choose one rope and upload a photo focused on it.
+- If the image shows a finished rope-based product, such as a doormat, identify it as a finished product rather than calling it a rope. Describe likely material only as a visual estimate and give relevant product uses.
+- If the image is unrelated to ropes or rope products, say that no reliable rope match was found and ask for a relevant photo.
+- For nylon and other synthetic ropes, identify material only as a visual estimate. Report specifications only when directly legible on a label, and call them printed-label values rather than independently verified facts. Never infer load ratings, diameter, grade, certification, or safety limits from appearance. If markings are not clearly readable, say specifications are unverified.
+- Never recommend using a rope for climbing, lifting, towing, or any safety-critical task based only on an image. Do not invent facts or safety guarantees.`;
 
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.gemini_api_key_ropes)}`;
     try {

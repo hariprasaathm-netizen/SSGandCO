@@ -27,3 +27,5 @@ From the repository root, deploy the Worker with Wrangler:
 4. Commit and push the updated `docs/index.html` to GitHub Pages. It is configured to call `https://ssgandco.hariprasaath-m.workers.dev`.
 
 The Worker allows requests from `ropesandtwists.in`, `www.ropesandtwists.in`, and the repository's GitHub Pages origin. Keep the API key as a Cloudflare Worker secret; do not commit it.
+
+The Worker uses `gemini-3.5-flash-lite` for image analysis. If `GEMINI_MODEL` is set to the retired `gemini-2.5-flash`, the Worker automatically uses the supported replacement instead.

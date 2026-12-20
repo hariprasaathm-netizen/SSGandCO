@@ -114,7 +114,10 @@ export default {
       return jsonResponse({ error: 'The image must be 4 MB or smaller.' }, 413, corsHeaders);
     }
 
-    const model = env.GEMINI_MODEL || 'gemini-2.5-flash';
+    const configuredModel = env.GEMINI_MODEL;
+    const model = configuredModel && configuredModel !== 'gemini-2.5-flash'
+      ? configuredModel
+      : 'gemini-3.5-flash-lite';
     const prompt = `You are a careful rope-product identification assistant. Inspect the attached image and return only valid JSON with exactly these keys:
 {
   "english": { "name": "string", "material": "string", "summary": "string", "useCases": ["string"], "care": "string" },

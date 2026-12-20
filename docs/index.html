@@ -609,8 +609,8 @@
               <input id="ropeAiUpload" class="rope-ai-file" type="file" accept="image/jpeg,image/png,image/webp">
             </div>
             <img id="ropeAiPreview" class="rope-ai-preview" alt="Selected rope preview">
-            <p class="rope-ai-help">For best results, use a clear, well-lit close-up of one rope or one finished product (JPEG, PNG or WebP; up to 4 MB). Image analysis cannot verify material or safety limits with certainty.</p>
-            <p class="rope-ai-help">சிறந்த முடிவுக்கு, ஒரு கயிறு அல்லது ஒரு முடிக்கப்பட்ட பொருளின் தெளிவான, நல்ல வெளிச்சமுள்ள அருகாமைப் படத்தைப் பயன்படுத்தவும் (JPEG, PNG அல்லது WebP; அதிகபட்சம் 4 MB). படத்தின் மூலம் பொருள் அல்லது பாதுகாப்பு வரம்புகளை உறுதிப்படுத்த முடியாது.</p>
+            <p class="rope-ai-help">For best results, use a clear, well-lit close-up of one rope or one finished product. Images over 4 MB are automatically resized and compressed before upload. Image analysis cannot verify material or safety limits with certainty.</p>
+            <p class="rope-ai-help">சிறந்த முடிவுக்கு, ஒரு கயிறு அல்லது ஒரு முடிக்கப்பட்ட பொருளின் தெளிவான, நல்ல வெளிச்சமுள்ள அருகாமைப் படத்தைப் பயன்படுத்தவும். 4 MB-ஐ விடப் பெரிய படங்கள் பதிவேற்றத்திற்கு முன் தானாக அளவு குறைக்கப்படும். படத்தின் மூலம் பொருள் அல்லது பாதுகாப்பு வரம்புகளை உறுதிப்படுத்த முடியாது.</p>
             <div class="rope-ai-actions" style="margin-top: 14px;">
               <button id="ropeAiAnalyze" class="rope-ai-action primary" type="button" disabled>🔎 Identify this rope · கயிறை அடையாளம் காண</button>
             </div>
@@ -657,8 +657,8 @@
               <input id="carpetAiUpload" class="rope-ai-file" type="file" accept="image/jpeg,image/png,image/webp">
             </div>
             <img id="carpetAiPreview" class="rope-ai-preview" alt="Selected carpet or mat preview">
-            <p class="rope-ai-help">Use one clear, well-lit photo of a single carpet or mat (JPEG, PNG or WebP; up to 4 MB). A photo cannot determine exact age, replacement time, or confirm mold, bacteria, allergens, or infection.</p>
-            <p class="rope-ai-help">ஒரு கம்பளம் அல்லது விரிப்பின் தெளிவான, நல்ல வெளிச்சமுள்ள படத்தைப் பயன்படுத்தவும் (JPEG, PNG அல்லது WebP; அதிகபட்சம் 4 MB). படத்தின் மூலம் சரியான வயது, மாற்ற வேண்டிய நேரம், பூஞ்சை, பாக்டீரியா, ஒவ்வாமைத் தூண்டிகள் அல்லது தொற்றை உறுதிப்படுத்த முடியாது.</p>
+            <p class="rope-ai-help">Use one clear, well-lit photo of a single carpet or mat. Images over 4 MB are automatically resized and compressed before upload. A photo cannot determine exact age, replacement time, or confirm mold, bacteria, allergens, or infection.</p>
+            <p class="rope-ai-help">ஒரு கம்பளம் அல்லது விரிப்பின் தெளிவான, நல்ல வெளிச்சமுள்ள படத்தைப் பயன்படுத்தவும். 4 MB-ஐ விடப் பெரிய படங்கள் பதிவேற்றத்திற்கு முன் தானாக அளவு குறைக்கப்படும். படத்தின் மூலம் சரியான வயது, மாற்ற வேண்டிய நேரம், பூஞ்சை, பாக்டீரியா, ஒவ்வாமைத் தூண்டிகள் அல்லது தொற்றை உறுதிப்படுத்த முடியாது.</p>
             <div class="rope-ai-actions" style="margin-top: 14px;">
               <button id="carpetAiAnalyze" class="rope-ai-action primary" type="button" disabled>🔎 Check visible condition · கண்ணுக்குத் தெரியும் நிலையைப் பார்க்க</button>
             </div>
@@ -1928,6 +1928,8 @@
 
     // Rope Finder: image analysis runs through the server-side Cloudflare Worker.
     const IMAGE_ANALYSIS_WORKER_URL = 'https://ssgandco.hariprasaath-m.workers.dev';
+    const MAX_IMAGE_SIZE_BYTES = 4 * 1024 * 1024;
+    const MAX_IMAGE_EDGE_PIXELS = 1600;
     const ropeAiPopup = document.getElementById('ropeAiPopup');
     const ropeAiAnalyze = document.getElementById('ropeAiAnalyze');
     const ropeAiPreview = document.getElementById('ropeAiPreview');
@@ -1991,8 +1993,73 @@
       carpetAiStatus.dataset.error = String(isError);
     }
 
-    function selectRopeImage(file) {
+    function canvasToJpegBlob(canvas, quality) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+          if (blob) resolve(blob);
+          else reject(new Error('Could not compress this image. Please choose another photo.'));
+        }, 'image/jpeg', quality);
+      });
+    }
+
+    async function prepareImageForUpload(file) {
+      if (file.size <= MAX_IMAGE_SIZE_BYTES) return { file, compressed: false };
+
+      const sourceUrl = URL.createObjectURL(file);
+      try {
+        const image = await new Promise((resolve, reject) => {
+          const element = new Image();
+          element.onload = () => resolve(element);
+          element.onerror = () => reject(new Error('Could not open this image. Please choose another photo.'));
+          element.src = sourceUrl;
+        });
+        const longestEdge = Math.max(image.naturalWidth, image.naturalHeight);
+        if (!longestEdge) throw new Error('Could not read the image dimensions.');
+
+        const canvas = document.createElement('canvas');
+        if (typeof canvas.toBlob !== 'function') {
+          throw new Error('Image compression is not supported in this browser.');
+        }
+        let scale = Math.min(1, MAX_IMAGE_EDGE_PIXELS / longestEdge);
+        try {
+          for (let attempt = 0; attempt < 6; attempt += 1) {
+            canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+            const context = canvas.getContext('2d');
+            if (!context) throw new Error('Could not prepare the image for compression.');
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+            for (const quality of [0.84, 0.74, 0.64, 0.54]) {
+              const blob = await canvasToJpegBlob(canvas, quality);
+              if (blob.size <= MAX_IMAGE_SIZE_BYTES) {
+                const baseName = file.name.replace(/\.[^.]+$/, '') || 'image';
+                return {
+                  file: new File([blob], `${baseName}.jpg`, {
+                    type: blob.type || 'image/jpeg',
+                    lastModified: Date.now()
+                  }),
+                  compressed: true
+                };
+              }
+            }
+            scale *= 0.8;
+          }
+        } finally {
+          canvas.width = 0;
+          canvas.height = 0;
+        }
+      } finally {
+        URL.revokeObjectURL(sourceUrl);
+      }
+      throw new Error('Could not reduce this image below 4 MB. Please choose a smaller photo.');
+    }
+
+    let ropeAiSelectionId = 0;
+    let carpetAiSelectionId = 0;
+
+    async function selectRopeImage(file) {
       if (!file) return;
+      const selectionId = ++ropeAiSelectionId;
       ropeAiFile = null;
       ropeAiAnalyze.disabled = true;
       ropeAiResult.replaceChildren();
@@ -2005,21 +2072,27 @@
         setRopeAiStatus('Please choose a JPEG, PNG or WebP image. · JPEG, PNG அல்லது WebP படத்தைத் தேர்ந்தெடுக்கவும்.', true);
         return;
       }
-      if (file.size > 4 * 1024 * 1024) {
-        setRopeAiStatus('The image must be 4 MB or smaller. · படம் 4 MB அல்லது அதற்குக் குறைவாக இருக்க வேண்டும்.', true);
-        return;
+      setRopeAiStatus('Preparing your image… · உங்கள் படத்தைத் தயாரிக்கிறது…');
+      try {
+        const prepared = await prepareImageForUpload(file);
+        if (selectionId !== ropeAiSelectionId) return;
+        ropeAiFile = prepared.file;
+        ropeAiPreviewUrl = URL.createObjectURL(prepared.file);
+        ropeAiPreview.src = ropeAiPreviewUrl;
+        ropeAiPreview.style.display = 'block';
+        ropeAiAnalyze.disabled = false;
+        const message = prepared.compressed
+          ? `Image compressed from ${(file.size / 1048576).toFixed(2)} MB to ${(prepared.file.size / 1048576).toFixed(2)} MB. · படம் ${(file.size / 1048576).toFixed(2)} MB-இலிருந்து ${(prepared.file.size / 1048576).toFixed(2)} MB ஆகக் குறைக்கப்பட்டது.`
+          : `${prepared.file.name} selected. · ${prepared.file.name} தேர்ந்தெடுக்கப்பட்டது.`;
+        setRopeAiStatus(message);
+      } catch (error) {
+        if (selectionId === ropeAiSelectionId) setRopeAiStatus(`${error.message} · படத்தைத் தயாரிக்க முடியவில்லை.`, true);
       }
-      ropeAiFile = file;
-      ropeAiPreviewUrl = URL.createObjectURL(file);
-      ropeAiPreview.src = ropeAiPreviewUrl;
-      ropeAiPreview.style.display = 'block';
-      ropeAiAnalyze.disabled = false;
-      ropeAiResult.replaceChildren();
-      setRopeAiStatus(`${file.name} selected. · ${file.name} தேர்ந்தெடுக்கப்பட்டது.`);
     }
 
-    function selectCarpetImage(file) {
+    async function selectCarpetImage(file) {
       if (!file) return;
+      const selectionId = ++carpetAiSelectionId;
       carpetAiFile = null;
       carpetAiAnalyze.disabled = true;
       carpetAiResult.replaceChildren();
@@ -2032,16 +2105,22 @@
         setCarpetAiStatus('Please choose a JPEG, PNG or WebP image. · JPEG, PNG அல்லது WebP படத்தைத் தேர்ந்தெடுக்கவும்.', true);
         return;
       }
-      if (file.size > 4 * 1024 * 1024) {
-        setCarpetAiStatus('The image must be 4 MB or smaller. · படம் 4 MB அல்லது அதற்குக் குறைவாக இருக்க வேண்டும்.', true);
-        return;
+      setCarpetAiStatus('Preparing your image… · உங்கள் படத்தைத் தயாரிக்கிறது…');
+      try {
+        const prepared = await prepareImageForUpload(file);
+        if (selectionId !== carpetAiSelectionId) return;
+        carpetAiFile = prepared.file;
+        carpetAiPreviewUrl = URL.createObjectURL(prepared.file);
+        carpetAiPreview.src = carpetAiPreviewUrl;
+        carpetAiPreview.style.display = 'block';
+        carpetAiAnalyze.disabled = false;
+        const message = prepared.compressed
+          ? `Image compressed from ${(file.size / 1048576).toFixed(2)} MB to ${(prepared.file.size / 1048576).toFixed(2)} MB. · படம் ${(file.size / 1048576).toFixed(2)} MB-இலிருந்து ${(prepared.file.size / 1048576).toFixed(2)} MB ஆகக் குறைக்கப்பட்டது.`
+          : `${prepared.file.name} selected. · ${prepared.file.name} தேர்ந்தெடுக்கப்பட்டது.`;
+        setCarpetAiStatus(message);
+      } catch (error) {
+        if (selectionId === carpetAiSelectionId) setCarpetAiStatus(`${error.message} · படத்தைத் தயாரிக்க முடியவில்லை.`, true);
       }
-      carpetAiFile = file;
-      carpetAiPreviewUrl = URL.createObjectURL(file);
-      carpetAiPreview.src = carpetAiPreviewUrl;
-      carpetAiPreview.style.display = 'block';
-      carpetAiAnalyze.disabled = false;
-      setCarpetAiStatus(`${file.name} selected. · ${file.name} தேர்ந்தெடுக்கப்பட்டது.`);
     }
 
     function readImageAsBase64(file) {

@@ -514,7 +514,7 @@
     </div>
   </div>
   <!-- Welcome Popup -->
-  <div id="welcomePopup" class="welcome-popup">
+  <div id="welcomePopup" class="welcome-popup" style="display: none;">
     <div class="welcome-content">
       <div class="timer-circle">
         <span id="timer">30</span>
@@ -941,6 +941,7 @@
     document.getElementById('year').textContent = new Date().getFullYear();
     
     // Welcome popup timer
+    const ENABLE_WELCOME_POPUP = false;
     let welcomeTimer = 30;
     let timerInterval;
     
@@ -1020,9 +1021,10 @@
     
     // Initialize language and welcome popup
     window.addEventListener('load', () => {
-      // Show welcome popup and start timer
-      document.getElementById('welcomePopup').style.display = 'flex';
-      startWelcomeTimer();
+      if (ENABLE_WELCOME_POPUP) {
+        document.getElementById('welcomePopup').style.display = 'flex';
+        startWelcomeTimer();
+      }
       
       const savedLang = localStorage.getItem('selectedLanguage');
       if (savedLang) {

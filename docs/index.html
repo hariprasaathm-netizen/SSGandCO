@@ -590,7 +590,7 @@
           <h3 id="ropeAiPromoTitle" data-en="Curious about a rope? Let’s identify it!" data-ta="இந்தக் கயிறு என்ன வகை என்று தெரிந்துகொள்ள விரும்புகிறீர்களா?">Curious about a rope? Let’s identify it!</h3>
           <p data-en="Upload a photo and discover its likely type and possible uses in English and Tamil." data-ta="படத்தைப் பதிவேற்றி, கயிறின் வகை மற்றும் பயன்பாடுகளை ஆங்கிலத்திலும் தமிழிலும் அறியுங்கள்.">Upload a photo and discover its likely type and possible uses in English and Tamil.</p>
         </div>
-        <button class="rope-ai-launch" type="button" aria-controls="ropeAiPopup" aria-expanded="false" onclick="openRopeAiPopup()" data-en="✨ Try it now" data-ta="✨ இப்போது முயற்சிக்கவும்">✨ Try it now</button>
+        <button id="ropeAiLaunch" class="rope-ai-launch" type="button" aria-controls="ropeAiPopup" aria-expanded="false" onclick="openRopeAiPopup()" data-en="✨ Try it now" data-ta="✨ இப்போது முயற்சிக்கவும்">✨ Try it now</button>
       </div>
       <div id="ropeAiPopup" class="rope-ai-panel" aria-hidden="true">
         <section class="rope-ai-dialog" role="dialog" aria-labelledby="ropeAiTitle">
@@ -623,6 +623,54 @@
             </div>
             <div id="ropeAiResult" class="rope-ai-result" aria-live="polite"></div>
             <p class="rope-ai-disclaimer">For general information only. Never rely on this estimate to select ropes for climbing, lifting, towing, or other safety-critical work. · பொதுவான தகவலுக்கு மட்டுமே. ஏறுதல், தூக்குதல், இழுத்தல் அல்லது பாதுகாப்பு முக்கியமான பணிகளுக்கு இந்த மதிப்பீட்டை நம்ப வேண்டாம்.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="rope-ai-promo" aria-labelledby="carpetAiPromoTitle">
+    <div class="container">
+      <div class="rope-ai-promo-card">
+        <span class="rope-ai-promo-icon" aria-hidden="true">🧺</span>
+        <div class="rope-ai-promo-copy">
+          <span class="rope-ai-promo-badge">✨ NEW VISUAL CHECK · புதிய காட்சி ஆய்வு</span>
+          <h3 id="carpetAiPromoTitle" data-en="Check a carpet or mat" data-ta="கம்பளம் அல்லது விரிப்பைச் சரிபார்க்கவும்">Check a carpet or mat</h3>
+          <p data-en="See visible wear and get care tips. A photo cannot tell exact age or confirm mold, germs, or infection." data-ta="தேய்மான அறிகுறிகளையும் பராமரிப்பு வழிகளையும் அறியுங்கள். படத்தின் மூலம் சரியான வயதையோ பூஞ்சை, கிருமி அல்லது தொற்றையோ உறுதிப்படுத்த முடியாது.">See visible wear and get care tips. A photo cannot tell exact age or confirm mold, germs, or infection.</p>
+        </div>
+        <button id="carpetAiLaunch" class="rope-ai-launch" type="button" aria-controls="carpetAiPopup" aria-expanded="false" onclick="openCarpetAiPopup()" data-en="🧺 Check my carpet or mat" data-ta="🧺 கம்பளம் / விரிப்பைச் சரிபார்க்க">🧺 Check my carpet or mat</button>
+      </div>
+      <div id="carpetAiPopup" class="rope-ai-panel" aria-hidden="true">
+        <section class="rope-ai-dialog" role="dialog" aria-labelledby="carpetAiTitle">
+          <header class="rope-ai-header">
+            <span class="rope-ai-new">✨ CARPET & MAT CHECK · கம்பளம் / விரிப்பு ஆய்வு</span>
+            <button id="carpetAiClose" class="rope-ai-close" type="button" aria-label="Close carpet and mat check">&times;</button>
+            <h2 id="carpetAiTitle">Carpet & Mat Visual Check · கம்பளம் / விரிப்பு காட்சி ஆய்வு</h2>
+            <p>Upload or take a clear photo to review visible condition and general care suggestions.</p>
+            <p>கண்ணுக்குத் தெரியும் நிலை மற்றும் பொதுவான பராமரிப்பு வழிகளை அறிய தெளிவான படத்தைப் பதிவேற்றவும் அல்லது எடுக்கவும்.</p>
+          </header>
+          <div class="rope-ai-content">
+            <div class="rope-ai-actions">
+              <label class="rope-ai-action" for="carpetAiCamera">📷 Take a photo · படம் எடுக்க</label>
+              <input id="carpetAiCamera" class="rope-ai-file" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
+              <label class="rope-ai-action" for="carpetAiUpload">🖼️ Upload an image · படத்தைப் பதிவேற்ற</label>
+              <input id="carpetAiUpload" class="rope-ai-file" type="file" accept="image/jpeg,image/png,image/webp">
+            </div>
+            <img id="carpetAiPreview" class="rope-ai-preview" alt="Selected carpet or mat preview">
+            <p class="rope-ai-help">Use one clear, well-lit photo of a single carpet or mat (JPEG, PNG or WebP; up to 4 MB). A photo cannot determine exact age, replacement time, or confirm mold, bacteria, allergens, or infection.</p>
+            <p class="rope-ai-help">ஒரு கம்பளம் அல்லது விரிப்பின் தெளிவான, நல்ல வெளிச்சமுள்ள படத்தைப் பயன்படுத்தவும் (JPEG, PNG அல்லது WebP; அதிகபட்சம் 4 MB). படத்தின் மூலம் சரியான வயது, மாற்ற வேண்டிய நேரம், பூஞ்சை, பாக்டீரியா, ஒவ்வாமைத் தூண்டிகள் அல்லது தொற்றை உறுதிப்படுத்த முடியாது.</p>
+            <div class="rope-ai-actions" style="margin-top: 14px;">
+              <button id="carpetAiAnalyze" class="rope-ai-action primary" type="button" disabled>🔎 Check visible condition · கண்ணுக்குத் தெரியும் நிலையைப் பார்க்க</button>
+            </div>
+            <p id="carpetAiStatus" class="rope-ai-status" role="status" aria-live="polite"></p>
+            <div id="carpetAiProgress" class="rope-ai-progress" role="progressbar" aria-label="Carpet image analysis in progress · கம்பளப் படம் ஆய்வு செய்யப்படுகிறது" aria-valuetext="Analyzing image" hidden>
+              <div class="rope-ai-progress-track">
+                <span class="rope-ai-progress-fill" aria-hidden="true"></span>
+                <span class="rope-ai-progress-icon" aria-hidden="true">🧶</span>
+              </div>
+            </div>
+            <div id="carpetAiResult" class="rope-ai-result" aria-live="polite"></div>
+            <p class="rope-ai-disclaimer">Visual guidance only. It cannot establish age or lifespan, diagnose contamination, or confirm mold, bacteria, allergens, or infection. Seek an in-person professional assessment if you suspect a persistent hygiene issue. · காட்சித் தகவலுக்கு மட்டுமே. வயது அல்லது ஆயுளைத் தீர்மானிக்கவோ, மாசு அல்லது பூஞ்சை, பாக்டீரியா, ஒவ்வாமைத் தூண்டிகள், தொற்றைக் கண்டறியவோ முடியாது. சுகாதாரப் பிரச்சினை தொடர்வதாகச் சந்தேகித்தால் நேரில் நிபுணரிடம் பரிசோதிக்கவும்.</p>
           </div>
         </section>
       </div>
@@ -1879,17 +1927,27 @@
     }
 
     // Rope Finder: image analysis runs through the server-side Cloudflare Worker.
-    const ROPE_ANALYSIS_WORKER_URL = 'https://ssgandco.hariprasaath-m.workers.dev';
+    const IMAGE_ANALYSIS_WORKER_URL = 'https://ssgandco.hariprasaath-m.workers.dev';
     const ropeAiPopup = document.getElementById('ropeAiPopup');
     const ropeAiAnalyze = document.getElementById('ropeAiAnalyze');
     const ropeAiPreview = document.getElementById('ropeAiPreview');
     const ropeAiStatus = document.getElementById('ropeAiStatus');
     const ropeAiProgress = document.getElementById('ropeAiProgress');
     const ropeAiResult = document.getElementById('ropeAiResult');
-    const ropeAiLaunch = document.querySelector('.rope-ai-launch');
+    const ropeAiLaunch = document.getElementById('ropeAiLaunch');
     let ropeAiFile = null;
     let ropeAiPreviewUrl = null;
     let ropeAiReturnFocus = null;
+    const carpetAiPopup = document.getElementById('carpetAiPopup');
+    const carpetAiLaunch = document.getElementById('carpetAiLaunch');
+    const carpetAiAnalyze = document.getElementById('carpetAiAnalyze');
+    const carpetAiPreview = document.getElementById('carpetAiPreview');
+    const carpetAiStatus = document.getElementById('carpetAiStatus');
+    const carpetAiProgress = document.getElementById('carpetAiProgress');
+    const carpetAiResult = document.getElementById('carpetAiResult');
+    let carpetAiFile = null;
+    let carpetAiPreviewUrl = null;
+    let carpetAiReturnFocus = null;
 
     function openRopeAiPopup() {
       ropeAiReturnFocus = document.activeElement;
@@ -1907,9 +1965,30 @@
       if (ropeAiReturnFocus instanceof HTMLElement) ropeAiReturnFocus.focus();
     }
 
+    function openCarpetAiPopup() {
+      carpetAiReturnFocus = document.activeElement;
+      carpetAiPopup.style.display = 'block';
+      carpetAiPopup.setAttribute('aria-hidden', 'false');
+      carpetAiLaunch.setAttribute('aria-expanded', 'true');
+      document.getElementById('carpetAiClose').focus();
+    }
+
+    function closeCarpetAiPopup() {
+      carpetAiPopup.style.display = 'none';
+      carpetAiPopup.setAttribute('aria-hidden', 'true');
+      carpetAiLaunch.setAttribute('aria-expanded', 'false');
+      window.speechSynthesis?.cancel();
+      if (carpetAiReturnFocus instanceof HTMLElement) carpetAiReturnFocus.focus();
+    }
+
     function setRopeAiStatus(message, isError = false) {
       ropeAiStatus.textContent = message;
       ropeAiStatus.dataset.error = String(isError);
+    }
+
+    function setCarpetAiStatus(message, isError = false) {
+      carpetAiStatus.textContent = message;
+      carpetAiStatus.dataset.error = String(isError);
     }
 
     function selectRopeImage(file) {
@@ -1939,6 +2018,32 @@
       setRopeAiStatus(`${file.name} selected. · ${file.name} தேர்ந்தெடுக்கப்பட்டது.`);
     }
 
+    function selectCarpetImage(file) {
+      if (!file) return;
+      carpetAiFile = null;
+      carpetAiAnalyze.disabled = true;
+      carpetAiResult.replaceChildren();
+      if (carpetAiPreviewUrl) URL.revokeObjectURL(carpetAiPreviewUrl);
+      carpetAiPreviewUrl = null;
+      carpetAiPreview.removeAttribute('src');
+      carpetAiPreview.style.display = 'none';
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+      if (!allowedTypes.includes(file.type)) {
+        setCarpetAiStatus('Please choose a JPEG, PNG or WebP image. · JPEG, PNG அல்லது WebP படத்தைத் தேர்ந்தெடுக்கவும்.', true);
+        return;
+      }
+      if (file.size > 4 * 1024 * 1024) {
+        setCarpetAiStatus('The image must be 4 MB or smaller. · படம் 4 MB அல்லது அதற்குக் குறைவாக இருக்க வேண்டும்.', true);
+        return;
+      }
+      carpetAiFile = file;
+      carpetAiPreviewUrl = URL.createObjectURL(file);
+      carpetAiPreview.src = carpetAiPreviewUrl;
+      carpetAiPreview.style.display = 'block';
+      carpetAiAnalyze.disabled = false;
+      setCarpetAiStatus(`${file.name} selected. · ${file.name} தேர்ந்தெடுக்கப்பட்டது.`);
+    }
+
     function readImageAsBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1962,15 +2067,15 @@
       return element;
     }
 
-    function speakRopeResult(section, lang, button) {
+    function speakAiResult(section, lang, button, setStatus) {
       if (!('speechSynthesis' in window)) {
-        setRopeAiStatus('Audio playback is not supported in this browser. · இந்த உலாவியில் ஒலி வசதி இல்லை.', true);
+        setStatus('Audio playback is not supported in this browser. · இந்த உலாவியில் ஒலி வசதி இல்லை.', true);
         return;
       }
       window.speechSynthesis.cancel();
       const speech = new SpeechSynthesisUtterance(section.speechText);
       speech.lang = lang === 'ta' ? 'ta-IN' : 'en-IN';
-      speech.onerror = () => setRopeAiStatus('Audio playback could not start. · ஒலியைத் தொடங்க முடியவில்லை.', true);
+      speech.onerror = () => setStatus('Audio playback could not start. · ஒலியைத் தொடங்க முடியவில்லை.', true);
       button.disabled = true;
       speech.onend = () => { button.disabled = false; };
       window.speechSynthesis.speak(speech);
@@ -2053,7 +2158,7 @@
           `${lang === 'ta' ? 'பயன்பாடுகள்' : 'Possible uses'}: ${data.useCases.join('. ')}`,
           `${lang === 'ta' ? 'பராமரிப்பு' : 'Care'}: ${data.care}`
         ].join('. ');
-        speakButton.addEventListener('click', () => speakRopeResult({ speechText }, lang, speakButton));
+        speakButton.addEventListener('click', () => speakAiResult({ speechText }, lang, speakButton, setRopeAiStatus));
         ropeAiResult.append(card);
       });
 
@@ -2118,12 +2223,58 @@
       ropeAiResult.append(feedback);
     }
 
+    function renderCarpetAiResult(result) {
+      carpetAiResult.replaceChildren();
+      appendText(carpetAiResult, 'h3', 'Carpet & mat visual check · கம்பளம் / விரிப்பு காட்சி ஆய்வு');
+      [['english', 'en', 'English'], ['tamil', 'ta', 'தமிழ்']].forEach(([key, lang, heading]) => {
+        const data = result[key];
+        const card = document.createElement('section');
+        card.className = 'rope-ai-result-card';
+        const speakButton = document.createElement('button');
+        speakButton.className = 'rope-ai-speak';
+        speakButton.type = 'button';
+        speakButton.textContent = '🔊 Listen';
+        speakButton.setAttribute('aria-label', `Listen to ${heading} carpet condition report`);
+        const title = appendText(card, 'h4', heading);
+        title.append(speakButton);
+        appendText(card, 'p', `${lang === 'ta' ? 'பொருள்' : 'Item'}: ${data.itemType}`);
+        appendText(card, 'p', `${lang === 'ta' ? 'மதிப்பிடப்பட்ட பொருள்' : 'Likely material (visual estimate)'}: ${data.likelyMaterial}`);
+        appendText(card, 'p', `${lang === 'ta' ? 'கண்ணுக்குத் தெரியும் நிலை' : 'Visible condition'}: ${data.visibleCondition}`);
+        appendText(card, 'strong', lang === 'ta' ? 'கண்ணுக்குத் தெரியும் அறிகுறிகள்' : 'Visible signs');
+        const signs = document.createElement('ul');
+        data.visibleSigns.forEach(sign => appendText(signs, 'li', sign));
+        card.append(signs);
+        appendText(card, 'strong', lang === 'ta' ? 'பராமரிப்பு வழிகள்' : 'Care suggestions');
+        const tips = document.createElement('ul');
+        data.careSuggestions.forEach(tip => appendText(tips, 'li', tip));
+        card.append(tips);
+        appendText(card, 'p', `${lang === 'ta' ? 'அடுத்த படி' : 'Next step'}: ${data.nextStep}`);
+        appendText(card, 'p', `${lang === 'ta' ? 'சுகாதாரக் குறிப்பு' : 'Health note'}: ${data.hygieneNote}`);
+        const speechText = [
+          data.itemType,
+          data.likelyMaterial,
+          data.visibleCondition,
+          `${lang === 'ta' ? 'கண்ணுக்குத் தெரியும் அறிகுறிகள்' : 'Visible signs'}: ${data.visibleSigns.join('. ')}`,
+          `${lang === 'ta' ? 'பராமரிப்பு வழிகள்' : 'Care suggestions'}: ${data.careSuggestions.join('. ')}`,
+          `${lang === 'ta' ? 'அடுத்த படி' : 'Next step'}: ${data.nextStep}`,
+          `${lang === 'ta' ? 'சுகாதாரக் குறிப்பு' : 'Health note'}: ${data.hygieneNote}`
+        ].join('. ');
+        speakButton.addEventListener('click', () => speakAiResult({ speechText }, lang, speakButton, setCarpetAiStatus));
+        carpetAiResult.append(card);
+      });
+    }
+
     document.getElementById('ropeAiClose').addEventListener('click', closeRopeAiPopup);
+    document.getElementById('carpetAiClose').addEventListener('click', closeCarpetAiPopup);
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && ropeAiPopup.style.display === 'block') closeRopeAiPopup();
+      if (event.key === 'Escape' && carpetAiPopup.style.display === 'block') closeCarpetAiPopup();
     });
     ['ropeAiCamera', 'ropeAiUpload'].forEach(id => {
       document.getElementById(id).addEventListener('change', event => selectRopeImage(event.target.files[0]));
+    });
+    ['carpetAiCamera', 'carpetAiUpload'].forEach(id => {
+      document.getElementById(id).addEventListener('change', event => selectCarpetImage(event.target.files[0]));
     });
     ropeAiAnalyze.addEventListener('click', async () => {
       if (!ropeAiFile || ropeAiAnalyze.disabled) return;
@@ -2132,11 +2283,11 @@
       setRopeAiStatus('Analyzing your image… · உங்கள் படத்தை ஆய்வு செய்கிறது…');
       ropeAiProgress.hidden = false;
       try {
-        if (ROPE_ANALYSIS_WORKER_URL.includes('YOUR_SUBDOMAIN')) {
+        if (IMAGE_ANALYSIS_WORKER_URL.includes('YOUR_SUBDOMAIN')) {
           throw new Error('Finish Worker setup: replace the example URL in docs/index.html with your Cloudflare Worker URL.');
         }
         const imageBase64 = await readImageAsBase64(ropeAiFile);
-        const response = await fetch(ROPE_ANALYSIS_WORKER_URL, {
+        const response = await fetch(IMAGE_ANALYSIS_WORKER_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ imageBase64, mediaType: ropeAiFile.type })
@@ -2151,6 +2302,33 @@
       } finally {
         ropeAiProgress.hidden = true;
         ropeAiAnalyze.disabled = !ropeAiFile;
+      }
+    });
+    carpetAiAnalyze.addEventListener('click', async () => {
+      if (!carpetAiFile || carpetAiAnalyze.disabled) return;
+      carpetAiAnalyze.disabled = true;
+      carpetAiResult.replaceChildren();
+      setCarpetAiStatus('Reviewing the visible condition… · கண்ணுக்குத் தெரியும் நிலையை ஆய்வு செய்கிறது…');
+      carpetAiProgress.hidden = false;
+      try {
+        const imageBase64 = await readImageAsBase64(carpetAiFile);
+        const response = await fetch(IMAGE_ANALYSIS_WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ analysisType: 'carpet', imageBase64, mediaType: carpetAiFile.type })
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(payload.error || `Image analysis failed (${response.status}).`);
+        if (!payload.english?.itemType || !payload.tamil?.itemType) {
+          throw new Error('The visual check returned incomplete results.');
+        }
+        renderCarpetAiResult(payload);
+        setCarpetAiStatus('Visual check complete. · காட்சி ஆய்வு முடிந்தது.');
+      } catch (error) {
+        setCarpetAiStatus(`${error.message} · படத்தை ஆய்வு செய்ய முடியவில்லை.`, true);
+      } finally {
+        carpetAiProgress.hidden = true;
+        carpetAiAnalyze.disabled = !carpetAiFile;
       }
     });
   </script>

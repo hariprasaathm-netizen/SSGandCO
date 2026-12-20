@@ -44,12 +44,42 @@ const fallbackTamil = {
   care: 'சுத்தமாகவும் உலர்ந்தும் வைக்கவும்; பராமரிப்பு விவரங்களுக்கு தயாரிப்பாளரை அணுகவும்.'
 };
 
+const fallbackCarpetEnglish = {
+  itemType: 'Carpet or mat (uncertain)',
+  likelyMaterial: 'Unable to estimate from this photo',
+  visibleCondition: 'The image does not show enough detail to assess condition.',
+  visibleSigns: ['Upload a clear, well-lit photo of one item.'],
+  careSuggestions: ['Follow the care label or ask a carpet-care professional.'],
+  nextStep: 'A photo cannot establish the item’s age or remaining lifespan.',
+  hygieneNote: 'A photo cannot confirm mold, bacteria, allergens, or infection.'
+};
+
+const fallbackCarpetTamil = {
+  itemType: 'கம்பளம் அல்லது விரிப்பு (உறுதியில்லை)',
+  likelyMaterial: 'இந்தப் படத்திலிருந்து மதிப்பிட முடியவில்லை',
+  visibleCondition: 'நிலையை மதிப்பிட இந்தப் படத்தில் போதுமான விவரங்கள் இல்லை.',
+  visibleSigns: ['ஒரு பொருளின் தெளிவான, நல்ல வெளிச்சமுள்ள படத்தைப் பதிவேற்றவும்.'],
+  careSuggestions: ['பராமரிப்பு லேபிளைப் பின்பற்றவும் அல்லது நிபுணரிடம் ஆலோசிக்கவும்.'],
+  nextStep: 'படத்தின் மூலம் பொருளின் வயது அல்லது மீதமுள்ள ஆயுளைத் தீர்மானிக்க முடியாது.',
+  hygieneNote: 'படத்தின் மூலம் பூஞ்சை, பாக்டீரியா, ஒவ்வாமைத் தூண்டிகள் அல்லது தொற்றை உறுதிப்படுத்த முடியாது.'
+};
+
 const normalizeLanguage = (language, fallback) => ({
   name: asText(language?.name, fallback.name, 160),
   material: asText(language?.material, fallback.material, 300),
   summary: asText(language?.summary, fallback.summary),
   useCases: asList(language?.useCases, fallback.useCases),
   care: asText(language?.care, fallback.care)
+});
+
+const normalizeCarpetLanguage = (language, fallback) => ({
+  itemType: asText(language?.itemType, fallback.itemType, 160),
+  likelyMaterial: asText(language?.likelyMaterial, fallback.likelyMaterial, 300),
+  visibleCondition: asText(language?.visibleCondition, fallback.visibleCondition),
+  visibleSigns: asList(language?.visibleSigns, fallback.visibleSigns),
+  careSuggestions: asList(language?.careSuggestions, fallback.careSuggestions),
+  nextStep: asText(language?.nextStep, fallback.nextStep),
+  hygieneNote: asText(language?.hygieneNote, fallback.hygieneNote)
 });
 
 export default {
@@ -77,7 +107,7 @@ export default {
       });
     }
     if (!env.gemini_api_key_ropes) {
-      return jsonResponse({ error: 'Rope Finder is not configured. Add the gemini_api_key_ropes secret to this Cloudflare Worker.' }, 503, corsHeaders);
+      return jsonResponse({ error: 'Image analysis is not configured. Add the gemini_api_key_ropes secret to this Cloudflare Worker.' }, 503, corsHeaders);
     }
 
     const contentLength = Number(request.headers.get('Content-Length') || 0);
@@ -97,6 +127,10 @@ export default {
     }
 
     const { imageBase64, mediaType } = payload;
+    const analysisType = payload.analysisType ?? 'rope';
+    if (!['rope', 'carpet'].includes(analysisType)) {
+      return jsonResponse({ error: 'Choose a supported image analysis type.' }, 400, corsHeaders);
+    }
     const supportedTypes = ['image/jpeg', 'image/png', 'image/webp'];
     if (typeof imageBase64 !== 'string' || !supportedTypes.includes(mediaType)) {
       return jsonResponse({ error: 'Choose a JPEG, PNG or WebP image.' }, 400, corsHeaders);
@@ -118,7 +152,7 @@ export default {
     const model = configuredModel && configuredModel !== 'gemini-2.5-flash'
       ? configuredModel
       : 'gemini-3.5-flash-lite';
-    const prompt = `You are a careful rope and rope-product identification assistant. Inspect the attached image and return only valid JSON with exactly these keys:
+    const ropePrompt = `You are a careful rope and rope-product identification assistant. Inspect the attached image and return only valid JSON with exactly these keys:
 {
   "english": { "name": "string", "material": "string", "summary": "string", "useCases": ["string"], "care": "string" },
   "tamil": { "name": "string", "material": "string", "summary": "string", "useCases": ["string"], "care": "string" }
@@ -131,6 +165,20 @@ Return concise, clear, equivalent information in both natural English and Tamil.
 - If the image is unrelated to ropes or rope products, say that no reliable rope match was found and ask for a relevant photo.
 - For nylon and other synthetic ropes, identify material only as a visual estimate. Report specifications only when directly legible on a label, and call them printed-label values rather than independently verified facts. Never infer load ratings, diameter, grade, certification, or safety limits from appearance. If markings are not clearly readable, say specifications are unverified.
 - Never recommend using a rope for climbing, lifting, towing, or any safety-critical task based only on an image. Do not invent facts or safety guarantees.`;
+    const carpetPrompt = `You are a careful household carpet and mat visual-condition assistant. Inspect the attached image and return only valid JSON with exactly these keys:
+{
+  "english": { "itemType": "string", "likelyMaterial": "string", "visibleCondition": "string", "visibleSigns": ["string"], "careSuggestions": ["string"], "nextStep": "string", "hygieneNote": "string" },
+  "tamil": { "itemType": "string", "likelyMaterial": "string", "visibleCondition": "string", "visibleSigns": ["string"], "careSuggestions": ["string"], "nextStep": "string", "hygieneNote": "string" }
+}
+Return concise, clear, equivalent information in natural English and Tamil. Treat the image as visual evidence only:
+- Identify whether the item appears to be a carpet, rug, or mat, and describe its likely material only as a visual estimate. If the photo is blurry, dark, distant, or shows several items, say that assessment is uncertain and ask for one clear, well-lit close-up of a single item.
+- Describe only visible condition cues such as fraying, worn or flattened areas, stains, discoloration, holes, or damaged backing. Do not claim hidden damage or infer a cause for marks.
+- Suggest cautious, general care steps appropriate to the visible item and remind the user to follow its care label. Do not recommend mixing or applying chemicals.
+- A photograph cannot reliably determine the carpet's exact age, remaining lifespan, or when it must be replaced. Do not provide a numerical age, lifespan, or replacement date. Explain that replacement depends on material, use, backing condition, and in-person assessment; suggest professional inspection for extensive damage or persistent odor.
+- A photograph cannot confirm mold, bacteria, allergens, infection, or health risks. If a spot resembles mold, describe it only as a possible visible discoloration and state that it could also be dirt, dye, shadow, or wear. Recommend professional inspection if suspected growth is extensive or persistent.
+- If the image is unrelated or no reliable item match is visible, say so and ask for a relevant, clearer photo.
+Do not diagnose health conditions, claim an item is hygienic or infected, or present visual guesses as verified facts.`;
+    const prompt = analysisType === 'carpet' ? carpetPrompt : ropePrompt;
 
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.gemini_api_key_ropes)}`;
     try {
@@ -172,6 +220,13 @@ Return concise, clear, equivalent information in both natural English and Tamil.
       }
       if (!result.english || !result.tamil) {
         return jsonResponse({ error: 'Google image analysis returned incomplete language results. Please try again.' }, 502, corsHeaders);
+      }
+
+      if (analysisType === 'carpet') {
+        return jsonResponse({
+          english: normalizeCarpetLanguage(result.english, fallbackCarpetEnglish),
+          tamil: normalizeCarpetLanguage(result.tamil, fallbackCarpetTamil)
+        }, 200, corsHeaders);
       }
 
       return jsonResponse({

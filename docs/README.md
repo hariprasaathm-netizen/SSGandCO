@@ -32,4 +32,6 @@ The Worker uses `gemini-3.5-flash-lite` for image analysis. If `GEMINI_MODEL` is
 
 The analysis prompt asks for clearer or single-rope photos when needed, distinguishes finished products from loose ropes, and avoids treating visual material estimates or label text as verified specifications. It returns matching English and Tamil guidance.
 
+The separate Carpet & Mat Visual Check sends `analysisType: "carpet"` to the same Worker. It describes only visible condition and general care suggestions; it cannot establish exact age or lifespan, diagnose contamination, or confirm mold, bacteria, allergens, or infection.
+
 Rope Finder feedback (vote, optional comment, and identified rope labels) is stored only in each visitor's browser, not sent to the site or Worker. Uploaded images are not stored with feedback. Visitors can download the browser's saved feedback as JSON to share for review.

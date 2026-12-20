@@ -458,6 +458,7 @@
       border-radius: 12px;
       background: #fbfdff;
     }
+    .rope-ai-result-card[hidden] { display: none; }
     .rope-ai-result-card h4 { margin: 0 0 10px; color: #20365a; }
     .rope-ai-result-card p { margin: 8px 0; line-height: 1.55; }
     .rope-ai-result-card ul { margin: 6px 0; padding-left: 22px; }
@@ -596,7 +597,7 @@
         <div class="rope-ai-promo-copy">
           <span class="rope-ai-promo-badge" data-en="✨ NEW FEATURE" data-ta="✨ புதிய வசதி">✨ NEW FEATURE</span>
           <h3 id="ropeAiPromoTitle" data-en="Curious about a rope? Let’s identify it!" data-ta="இந்தக் கயிறு என்ன வகை என்று தெரிந்துகொள்ள விரும்புகிறீர்களா?">Curious about a rope? Let’s identify it!</h3>
-          <p data-en="Upload a photo and discover its likely type and possible uses in English and Tamil." data-ta="படத்தைப் பதிவேற்றி, கயிறின் வகை மற்றும் பயன்பாடுகளை ஆங்கிலத்திலும் தமிழிலும் அறியுங்கள்.">Upload a photo and discover its likely type and possible uses in English and Tamil.</p>
+          <p data-en="Upload a photo and discover its likely type and possible uses in your selected language." data-ta="படத்தைப் பதிவேற்றி, தேர்ந்தெடுத்த மொழியில் கயிறின் வகை மற்றும் பயன்பாடுகளை அறியுங்கள்.">Upload a photo and discover its likely type and possible uses in your selected language.</p>
         </div>
         <button id="ropeAiLaunch" class="rope-ai-launch" type="button" aria-controls="ropeAiPopup" aria-expanded="false" onclick="openRopeAiPopup()" data-en="✨ Try it now" data-ta="✨ இப்போது முயற்சிக்கவும்">✨ Try it now</button>
       </div>
@@ -1053,6 +1054,14 @@
       } else {
         document.body.style.fontFamily = '"Inter", sans-serif';
       }
+      refreshAiModuleLanguage();
+    }
+
+    function refreshAiModuleLanguage() {
+      const selectedLanguage = document.documentElement.lang === 'ta' ? 'ta' : 'en';
+      document.querySelectorAll('.rope-ai-result-card[data-ai-language]').forEach(card => {
+        card.hidden = card.dataset.aiLanguage !== selectedLanguage;
+      });
     }
     
     function switchLanguage(lang) {
@@ -2257,6 +2266,8 @@
         const data = result[key];
         const card = document.createElement('section');
         card.className = 'rope-ai-result-card';
+        card.dataset.aiLanguage = lang;
+        card.hidden = lang !== document.documentElement.lang;
         const speakButton = document.createElement('button');
         speakButton.className = 'rope-ai-speak';
         speakButton.type = 'button';
@@ -2357,6 +2368,8 @@
         const data = result[key];
         const card = document.createElement('section');
         card.className = 'rope-ai-result-card';
+        card.dataset.aiLanguage = lang;
+        card.hidden = lang !== document.documentElement.lang;
         const speakButton = document.createElement('button');
         speakButton.className = 'rope-ai-speak';
         speakButton.type = 'button';

@@ -370,6 +370,46 @@
     }
     .rope-ai-result { margin-top: 20px; }
     .rope-ai-result h3 { margin: 0 0 10px; color: #3d388b; }
+    .rope-ai-feedback {
+      margin-top: 20px;
+      padding: 16px;
+      border: 1px solid #dbe3f0;
+      border-radius: 12px;
+      background: #f8faff;
+    }
+    .rope-ai-feedback h3 { margin: 0 0 8px; color: #3d388b; }
+    .rope-ai-feedback-note, .rope-ai-feedback-status {
+      margin: 8px 0;
+      color: #52627a;
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+    .rope-ai-feedback-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .rope-ai-feedback-button {
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      color: #243b64;
+      background: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rope-ai-feedback-button:disabled { opacity: .6; cursor: not-allowed; }
+    .rope-ai-feedback-form[hidden] { display: none; }
+    .rope-ai-feedback-form { margin-top: 12px; }
+    .rope-ai-feedback-form label { display: block; margin-bottom: 6px; font-weight: 700; }
+    .rope-ai-feedback-form textarea {
+      width: 100%;
+      min-height: 90px;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font: inherit;
+      resize: vertical;
+    }
+    .rope-ai-feedback-download { margin-top: 10px; }
     .rope-ai-result-card {
       margin-top: 12px;
       padding: 16px;
@@ -1885,6 +1925,54 @@
       window.speechSynthesis.speak(speech);
     }
 
+    function saveRopeAiFeedback(result, vote, comment, status) {
+      try {
+        const stored = window.localStorage.getItem('ssgco-rope-finder-feedback-v1');
+        const entries = stored ? JSON.parse(stored) : [];
+        if (!Array.isArray(entries)) throw new Error('Saved feedback data is invalid.');
+        entries.push({
+          submittedAt: new Date().toISOString(),
+          vote,
+          comment: comment.trim().slice(0, 1000),
+          result: {
+            english: { name: result.english.name, material: result.english.material },
+            tamil: { name: result.tamil.name, material: result.tamil.material }
+          }
+        });
+        if (entries.length > 1000) entries.splice(0, entries.length - 1000);
+        window.localStorage.setItem('ssgco-rope-finder-feedback-v1', JSON.stringify(entries));
+        status.textContent = 'Thanks! Feedback saved on this device only. · நன்றி! இந்தச் சாதனத்தில் மட்டும் கருத்து சேமிக்கப்பட்டது.';
+        return true;
+      } catch (error) {
+        console.error('Could not save rope finder feedback:', error);
+        status.textContent = 'Feedback could not be saved on this device. · இந்தச் சாதனத்தில் கருத்தைச் சேமிக்க முடியவில்லை.';
+        return false;
+      }
+    }
+
+    function downloadRopeAiFeedback(status) {
+      try {
+        const stored = window.localStorage.getItem('ssgco-rope-finder-feedback-v1');
+        const entries = stored ? JSON.parse(stored) : [];
+        if (!Array.isArray(entries) || !entries.length) {
+          status.textContent = 'There is no saved feedback to download. · பதிவிறக்கச் சேமித்த கருத்துகள் இல்லை.';
+          return;
+        }
+        const file = new Blob([JSON.stringify(entries, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(file);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `rope-finder-feedback-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 0);
+      } catch (error) {
+        console.error('Could not export rope finder feedback:', error);
+        status.textContent = 'Feedback could not be exported from this device. · இந்தச் சாதனத்திலிருந்து கருத்துகளை ஏற்றுமதி செய்ய முடியவில்லை.';
+      }
+    }
+
     function renderRopeAiResult(result) {
       ropeAiResult.replaceChildren();
       appendText(ropeAiResult, 'h3', 'Rope information · கயிறு பற்றிய தகவல்');
@@ -1917,6 +2005,66 @@
         speakButton.addEventListener('click', () => speakRopeResult({ speechText }, lang, speakButton));
         ropeAiResult.append(card);
       });
+
+      const feedback = document.createElement('section');
+      feedback.className = 'rope-ai-feedback';
+      appendText(feedback, 'h3', 'Was this result correct? · இந்த முடிவு சரியானதா?');
+      const note = appendText(feedback, 'p', 'Your feedback stays in this browser and is not sent to us. · உங்கள் கருத்து இந்த உலாவியில் மட்டுமே இருக்கும்; எங்களுக்கு அனுப்பப்படாது.');
+      note.className = 'rope-ai-feedback-note';
+
+      const feedbackActions = document.createElement('div');
+      feedbackActions.className = 'rope-ai-feedback-actions';
+      const likeButton = appendText(feedbackActions, 'button', '👍 Correct · சரியானது');
+      likeButton.type = 'button';
+      likeButton.className = 'rope-ai-feedback-button';
+      const dislikeButton = appendText(feedbackActions, 'button', '👎 Not correct · சரியானதல்ல');
+      dislikeButton.type = 'button';
+      dislikeButton.className = 'rope-ai-feedback-button';
+
+      const feedbackForm = document.createElement('form');
+      feedbackForm.className = 'rope-ai-feedback-form';
+      feedbackForm.hidden = true;
+      const commentLabel = appendText(feedbackForm, 'label', 'What should we correct? (optional) · எதைத் திருத்த வேண்டும்? (விருப்பம்)');
+      commentLabel.htmlFor = 'ropeAiFeedbackComment';
+      const commentInput = document.createElement('textarea');
+      commentInput.id = 'ropeAiFeedbackComment';
+      commentInput.maxLength = 1000;
+      commentInput.placeholder = 'Describe what seems incorrect… · தவறாகத் தோன்றுவதை எழுதுங்கள்…';
+      feedbackForm.append(commentInput);
+      const submitFeedback = appendText(feedbackForm, 'button', 'Save feedback · கருத்தைச் சேமி');
+      submitFeedback.type = 'submit';
+      submitFeedback.className = 'rope-ai-feedback-button';
+
+      const feedbackStatus = appendText(feedback, 'p', '');
+      feedbackStatus.className = 'rope-ai-feedback-status';
+      feedbackStatus.setAttribute('role', 'status');
+      feedbackStatus.setAttribute('aria-live', 'polite');
+      const downloadButton = appendText(feedback, 'button', 'Download saved feedback · சேமித்த கருத்துகளைப் பதிவிறக்கு');
+      downloadButton.type = 'button';
+      downloadButton.className = 'rope-ai-feedback-button rope-ai-feedback-download';
+      downloadButton.addEventListener('click', () => downloadRopeAiFeedback(feedbackStatus));
+
+      likeButton.addEventListener('click', () => {
+        if (saveRopeAiFeedback(result, 'like', '', feedbackStatus)) {
+          likeButton.disabled = true;
+          dislikeButton.disabled = true;
+        }
+      });
+      dislikeButton.addEventListener('click', () => {
+        feedbackForm.hidden = false;
+        commentInput.focus();
+      });
+      feedbackForm.addEventListener('submit', event => {
+        event.preventDefault();
+        if (saveRopeAiFeedback(result, 'dislike', commentInput.value, feedbackStatus)) {
+          likeButton.disabled = true;
+          dislikeButton.disabled = true;
+          submitFeedback.disabled = true;
+        }
+      });
+
+      feedback.append(feedbackActions, feedbackForm, feedbackStatus, downloadButton);
+      ropeAiResult.append(feedback);
     }
 
     document.getElementById('ropeAiClose').addEventListener('click', closeRopeAiPopup);
